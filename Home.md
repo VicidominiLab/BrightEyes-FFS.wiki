@@ -101,15 +101,19 @@ The options for *corrtype* are: 'all autocorrelations', 'spot-variation fcs', 's
 
 If your data contains time-traces, use the following code to calculate correlations:
 
-	from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
-	list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
-	G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True, algorithm='multipletau')
+```python
+from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
+list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
+G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True, algorithm='multipletau')
+```
 
 If your data contains time-tagged photons, use instead the following code:
 
-	from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate
-	list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
-	G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True)
+```python
+from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate
+list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
+G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True)
+```
 
 G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. Correlations are 2D arrays [tau, G] with the lag times in the first column. *G.central_average* contains the average correlation for the central element over the whole data set: *G.central_average = [tau, mean(G), std dev(G)]*
 
@@ -117,9 +121,11 @@ G is an object with 2D arrays (tau, G) for each correlation in list_of_g and eac
 
 Correlation curves from different segments can be ordered from best (least deviation from the average) to worst (most deviation from the average). The worst curves, e.g. caused by bright aggregates entering the focal volume, can be removed from the analysis:
 
-	from brighteyes_ffs.fcs.filter_g import good_chunks_from_g_obj as good_chunks_idx
-	idx = good_chunks_idx(G, filt='sum5', f_acc=0.66) # look at all the sum5 curves and accept best 66 percent
-	G.average_chunks(idx)
+```python
+from brighteyes_ffs.fcs.filter_g import good_chunks_from_g_obj as good_chunks_idx
+idx = good_chunks_idx(G, filt='sum5', f_acc=0.66) # look at all the sum5 curves and accept best 66 percent
+G.average_chunks(idx)
+```
 	
 Here, good_chunks_idx is a function that checks all sum5 ACFs and returns the indices of the 7 (0.66*10 segments) best curves. Then, G.average_chunks(idx) calculates a 'custom' average of the good chunks only, stored in attributes such as *G.sum5_averageX*. Note that the same indices are used for all correlations, so *G.central_averageX*, *G.sum3_averageX*, etc. will contain the respective average over the same indices.
 
@@ -134,29 +140,27 @@ The library *fcs_fit* contains several fit functions. It requires the following 
 
 ```python
 from brighteyes_ffs.fcs.fcs_fit import fcs_fit
-	fit_info     = np.asarray([True,  True,  True,  False, False, False, False, False, False]) # should the parameter be fitted?
-	global_param = np.asarray([True,  True,  False, False, False, False, True,  True,  False]) # should the parameter be the same for every curve?
-	lbounds      = np.asarray([1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12]) # lower bounds in case of fit
-	ubounds      = np.asarray([1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12])  # upper bounds in case of fit
-```
+fit_info     = np.asarray([True,  True,  True,  False, False, False, False, False, False]) # should the parameter be fitted?
+global_param = np.asarray([True,  True,  False, False, False, False, True,  True,  False]) # should the parameter be the same for every curve?
+lbounds      = np.asarray([1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12]) # lower bounds in case of fit
+ubounds      = np.asarray([1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12])  # upper bounds in case of fit
 
-	
-	
-	rho_all = [72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0] # nm
-	start_idx = 350
-	stop_idx = 700
-	
-	param = np.zeros((len(fit_info), len(list_of_g_out)))
-	for i, corr in enumerate(list_of_g_out):
-	    param[:, i] = np.asarray([1, 50, 200, 5.0, rho_all[i], 0, 0, 0, 0]) # starting values
-	
-	G_all, tau, weights = G.get_av_corrs(list_of_g_out)
-	
-	fitresult = fcs_fit(G_all[start_idx:stop_idx,:], tau[start_idx:stop_idx], my_fit_fun, fit_info, param,
-                    lbounds, ubounds, plotInfo=-1, global_param=global_param, weights=1+0*weights[start_idx:stop_idx,:])
-	
-	print('All 9 values for all 12 curves:')
-	print_table(fitresult.x)
+rho_all = [72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0] # nm
+start_idx = 350
+stop_idx = 700
+
+param = np.zeros((len(fit_info), len(list_of_g_out)))
+for i, corr in enumerate(list_of_g_out):
+    param[:, i] = np.asarray([1, 50, 200, 5.0, rho_all[i], 0, 0, 0, 0]) # starting values
+
+G_all, tau, weights = G.get_av_corrs(list_of_g_out)
+
+fitresult = fcs_fit(G_all[start_idx:stop_idx,:], tau[start_idx:stop_idx], my_fit_fun, fit_info, param,
+                   lbounds, ubounds, plotInfo=-1, global_param=global_param, weights=1+0*weights[start_idx:stop_idx,:])
+
+print('All 9 values for all 12 curves:')
+print_table(fitresult.x)
+```
 
 The variable *fitresults* contains a list of *N* elements, with *N* = len(list_of_g), in which each element is the output of a scipy.optimize.least_squares call. E.g. fitresults[0].fun contains the residuals for the first fit (typically the detector central element in spot-variation FCS). Similarly, fitresults[0].x contains the fitted parameter values.
 
