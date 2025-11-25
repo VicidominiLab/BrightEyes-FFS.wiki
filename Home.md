@@ -4,7 +4,7 @@ BrightEyes-FFS is a toolbox for analysing Fluorescence Correlation Spectroscopy 
 
 The fcs module contains libraries for:
 
-* Calculating autocorrelations and cross-correlations of raw FCS/FFS data (i.e. photon counts vs. time or photon arrival time traces). Supported file types include .h5, .ptu, and .czi.
+* Calculating autocorrelations and cross-correlations of raw FCS/FFS data (i.e. photon counts vs. time or photon arrival time traces). Supported file types include .h5, .ptu (PicoQuant Luminosa), and .czi (Zeiss Airyscan).
 * Fitting correlations to various 2D and 3D diffusion models
 * Calibration-free FCS/FFS analysis such as circular-scanning FCS and pair-correlation analysis
 * Miscellaneous tools
