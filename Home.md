@@ -92,8 +92,10 @@ The following arguments are needed:
 
 The variables list_of_g, list_of_g_out, and averaging can be automatically retrieved for the most common FFS analyses, using
 
-	from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
-	list_of_g, list_of_g_out, averaging = get_corr_input(corrtype='all cross-correlations', det='pda-23')
+```python
+from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
+list_of_g, list_of_g_out, averaging = get_corr_input(corrtype='all cross-correlations', det='pda-23')
+```
 
 The options for *corrtype* are: 'all autocorrelations', 'spot-variation fcs', 'spot-variation fcs - extended', 'pair-correlation fcs', or 'all cross-correlations'. The options for *det* are 'square 5x5', 'pda-23', or 'airyscan 32'.
 
