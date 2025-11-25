@@ -81,13 +81,12 @@ For .ptu files taken with the PicoQuant Luminosa PDA-23 array detector, no pre-p
 ### Calculating correlations
 
 The following arguments are needed:
-* *file*: path to the data file;
-* *accuracy*: the number of points for which the correlation is calculated scales with this value. The higher this number, the more points G contains. Note that accuracy does not (always) equal the number of points. Instead, it depends on the algorithm used how many points the final correlation will hvae;
-* *split*: duration of a single segment of data for which the correlation is calculated. E.g. for a 100 s time trace, split=20 will result in 5 correlations from a 20 s time trace each;
+* *file*: str with path to the data file;
+* *accuracy*: int with the number of points for which the correlation is calculated scales with this value. The higher this number, the more points G contains. Note that accuracy does not (always) equal the number of points. Instead, it depends on the algorithm used how many points the final correlation will hvae;
+* *split*: float with the duration of a single segment of data for which the correlation is calculated. E.g. for a 100 s time trace, split=20 will result in 5 correlations from a 20 s time trace each;
 * *time_trace*: boolean that defines whether or not the time trace should be returned;
-* *algorithm*: algorithm used to calculate the correlation. Valid options are 'multipletau' (time-based) and 'wiener-khinchin' (fft based). Only needed for intensity traces, not for time-tagged data:
+* *algorithm*: str with algorithm used to calculate the correlation. Valid options are 'multipletau' (time-based) and 'wiener-khinchin' (fft based). Only needed for intensity traces, not for time-tagged data:
 * *list_of_g*: list with the various correlations to be calculated. Acceptable entries are (i) integer numbers for calculating the autocorrelation of a given channel, (ii) a pre-defined string (such as 'central', 'sum3', and 'sum5') or (iii) a custom-made string with the following syntax 'Ca+b+...+cxd+...+e': starting with capital C (for Custom), then a list of channels to sum over (a+b+c), then x, then a second list of channels to sum over. E.g. 'C0+1x2+3' calculates tha cross-correlation between the sum of the channels 0 and 1 and the sum of channels 2 and 3. To calculate the autocorrelation, use simply 'Ca+b+c' (which is equivalent to 'Ca+b+cxa+b+c'). For cross-correlations of single channels, use 'xaabb' with aa and bb the two channel numbers (e.g. 'x0123' for the cross-correlation between channels 1 and 23).
-
 
 	from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
 	list_of_g = ['central', 'sum3', 'sum5']
