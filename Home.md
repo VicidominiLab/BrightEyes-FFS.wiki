@@ -131,8 +131,6 @@ The library *fcs_fit* contains several fit functions. It requires the following 
 * *global_param*: 1D boolean array containing containing 0s and 1s for parameters that can be different or must be the same across different ACFs, respectively. Only needed when multiple curves are fitted simultaneously.
 
 	from brighteyes_ffs.fcs.fcs_fit import fcs_fit
-	# order of parameters:     N      D      w0     SF     rhox   rhoy   vx     vy     offset
-	# units                           um2/s  nm            nm     nm     um/s   um/s
 	fit_info     = np.asarray([True,  True,  True,  False, False, False, False, False, False]) # should the parameter be fitted?
 	global_param = np.asarray([True,  True,  False, False, False, False, True,  True,  False]) # should the parameter be the same for every curve?
 	lbounds      = np.asarray([1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12]) # lower bounds in case of fit
