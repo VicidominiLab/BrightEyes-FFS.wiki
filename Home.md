@@ -102,7 +102,7 @@ If your data contains time-tagged photons, use instead the following code:
 	list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
 	G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True)
 
-G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. Correlations are 2D arrays [tau, G] with the lag times in the first column. *G.central_average* contains the average correlation for the central element over the whole data set: *G.central_average = [tau, <G>, \sigma]*
+G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. Correlations are 2D arrays [tau, G] with the lag times in the first column. *G.central_average* contains the average correlation for the central element over the whole data set: *G.central_average = [tau, mean(G), std dev(G)]*
 
 To remove bad chunks of data, e.g. caused by a bright aggregate entering the focal volume, use the following code:
 
