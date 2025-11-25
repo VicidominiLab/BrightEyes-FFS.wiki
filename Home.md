@@ -111,12 +111,15 @@ If your data contains time-tagged photons, use instead the following code:
 
 G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. Correlations are 2D arrays [tau, G] with the lag times in the first column. *G.central_average* contains the average correlation for the central element over the whole data set: *G.central_average = [tau, mean(G), std dev(G)]*
 
-To remove bad chunks of data, e.g. caused by a bright aggregate entering the focal volume, use the following code:
+### Removing artifacts
 
-	good_chunks = [0, 1, 4, 5, 6, 7, 8, 9] # list with the good chunks of data, i.e., remove chunks 2 and 3 from further analysis
-	G.average_chunks(good_chunks)
+Correlation curves from different segments can be ordered from best (least deviation from the average) to worst (most deviation from the average). The worst curves, e.g. caused by bright aggregates entering the focal volume, can be removed from the analysis:
+
+	from brighteyes_ffs.fcs.filter_g import good_chunks_from_g_obj as good_chunks_idx
+	idx = good_chunks_idx(G, filt='sum5', f_acc=0.66) # look at all the sum5 curves and accept best 66 percent
+	G.average_chunks(idx)
 	
-The output of *fcs_av_chunks* is the same object as before, but now containing attributes such as *G.central_averageX*, where the *X* stands for the custom average of the good chunks only.
+Here, good_chunks_idx is a function that checks all sum5 ACFs and returns the indices of the 7 (0.66*10 segments) best curves. Then, G.average_chunks(idx) calculates a 'custom' average of the good chunks only, stored in attributes such as *G.sum5_averageX*. Note that the same indices are used for all correlations, so *G.central_averageX*, *G.sum3_averageX*, etc. will contain the respective average over the same indices.
 
 ### Fitting correlations
 
