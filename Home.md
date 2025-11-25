@@ -126,23 +126,33 @@ Here, good_chunks_idx is a function that checks all sum5 ACFs and returns the in
 The library *fcs_fit* contains several fit functions. It requires the following input parameters:
 
 * *fitfun*: str describing the fit function: 'fitfun_2c' (for 1 or 2-component free diffusion), 'fitfun_an' (for 1-component anomalous diffusion), 'fitfun_dualfocus' (for free diffusion with two focii displaced from each other), 'fitfun_circfcs' (for free diffusion with a circularly scanning excitation beam), 'mem_fit_free_diffusion' (for free diffusion with a large number of components), 'fitfun_free_diffusion_2d' (for 1 or 2-component free diffusion in 2D), or 'fcs_analytical_2c_anomalous' (for 2-component anomalous diffusion). Instead of a string, *fitfun* can also be the function itself, so any function can be given as input. The function must take as input parameters the lag times, the fit parameters and the experimental ACF and return the residuals:
-* *fit_info*: boolean array containing 0s and 1s for parameters that have to be kept fixed and fitted, respectively:
-* *param*: 1D array containing the starting values for all parameters. If multiple ACFs are fitted simultaneously, *param* is a 2D array [param, curve].
-* *global_param*: 1D array containing 
+* *fit_info*: 1D boolean array containing 0s and 1s for parameters that have to be kept fixed and fitted, respectively:
+* *param*: 1D float array containing the starting values for all parameters. If multiple ACFs are fitted simultaneously, *param* is a 2D array [param, curve].
+* *global_param*: 1D boolean array containing containing 0s and 1s for parameters that can be different or must be the same across different ACFs, respectively. Only needed when multiple curves are fitted simultaneously.
 
 	from brighteyes_ffs.fcs.fcs_fit import fcs_fit
-	fitresults = []
-	for corr in list_of_g:
-		Gsingle = getattr(G, corr + '_averageX') # get the average correlation curve
-		Gexp = Gsingle[1:,1]
-		tau = Gsingle[1:,0]
-		fitfun = 'fitfun_2c'
-		fit_info = np.asarray([1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]) # fit N, tauD, and offset (we fit with one component)
-		param = np.asarray([1, 1, 1, 1, 1, 0, 0, 3, 0, 0, 0]) # starting values for all parameters
-		lBounds = np.asarray([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])*(-1e6) # lower bounds for all parameters
-		uBounds = np.asarray([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])*(1e6) # upper bounds for all parameters
-		fitresult = fcs_fit(Gexp, tau, fitfun, fit_info, param, lBounds, uBounds, plotInfo=-1)
-		fitresults.append(fitresult)
+	# order of parameters:     N      D      w0     SF     rhox   rhoy   vx     vy     offset
+	# units                           um2/s  nm            nm     nm     um/s   um/s
+	fit_info     = np.asarray([True,  True,  True,  False, False, False, False, False, False]) # should the parameter be fitted?
+	global_param = np.asarray([True,  True,  False, False, False, False, True,  True,  False]) # should the parameter be the same for every curve?
+	lbounds      = np.asarray([1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12]) # lower bounds in case of fit
+	ubounds      = np.asarray([1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12])  # upper bounds in case of fit
+	
+	rho_all = [72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0] # nm
+	start_idx = 350
+	stop_idx = 700
+	
+	param = np.zeros((len(fit_info), len(list_of_g_out)))
+	for i, corr in enumerate(list_of_g_out):
+	    param[:, i] = np.asarray([1, 50, 200, 5.0, rho_all[i], 0, 0, 0, 0]) # starting values
+	
+	G_all, tau, weights = G.get_av_corrs(list_of_g_out)
+	
+	fitresult = fcs_fit(G_all[start_idx:stop_idx,:], tau[start_idx:stop_idx], my_fit_fun, fit_info, param,
+                    lbounds, ubounds, plotInfo=-1, global_param=global_param, weights=1+0*weights[start_idx:stop_idx,:])
+	
+	print('All 9 values for all 12 curves:')
+	print_table(fitresult.x)
 
 The variable *fitresults* contains a list of *N* elements, with *N* = len(list_of_g), in which each element is the output of a scipy.optimize.least_squares call. E.g. fitresults[0].fun contains the residuals for the first fit (typically the detector central element in spot-variation FCS). Similarly, fitresults[0].x contains the fitted parameter values.
 
