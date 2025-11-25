@@ -72,9 +72,9 @@ For .tiff, make sure the data contains one page with a 2D array [Nt x Nc]. Make 
 For .czi files, the data is automatically converted to .h5 upon calculating the correlation. However, the dwell time cannot be automatically read. Instead, make sure a .txt file with the following syntax is stored in the same location as the .czi file. If your file is located at *my_path/my_file.czi*, then add a .txt file with the same name, i.e. *my_path/my_file.txt*, with exactly the following two lines of information:
 
 	DWELL TIME [us]
-	17
+	42
 
-Replace *17* with your actual dwell time in microseconds. BrightEyes-FFS will automatically generate an .h5 file stored in the same location.
+Replace *42* with your actual dwell time in microseconds. BrightEyes-FFS will automatically generate an .h5 file stored in the same location.
 
 For .ptu files taken with the PicoQuant Luminosa PDA-23 array detector, no pre-processing is needed.
 
