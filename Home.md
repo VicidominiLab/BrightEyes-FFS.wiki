@@ -87,14 +87,22 @@ The following arguments are needed:
 * *time_trace*: boolean that defines whether or not the time trace should be returned;
 * *algorithm*: str with algorithm used to calculate the correlation. Valid options are 'multipletau' (time-based) and 'wiener-khinchin' (fft based). Only needed for intensity traces, not for time-tagged data:
 * *list_of_g*: list with the various correlations to be calculated. Acceptable entries are (i) integer numbers for calculating the autocorrelation of a given channel, starting from 0, (ii) a pre-defined string (such as 'central', 'sum3', and 'sum5') or (iii) a custom-made string with the following syntax 'Ca+b+...+cxd+...+e': starting with capital C (for Custom), then a list of channels to sum over (a+b+c), then x, then a second list of channels to sum over. E.g. 'C0+1x2+3' calculates tha cross-correlation between the sum of the channels 0 and 1 and the sum of channels 2 and 3. To calculate the autocorrelation, use simply 'Ca+b+c' (which is equivalent to 'Ca+b+cxa+b+c'). For cross-correlations of single channels, use 'xaabb' with aa and bb the two channel numbers (e.g. 'x0123' for the cross-correlation between channels 1 and 23); (iv) Use *list_of_g=['crossAll']* to calculate all cross-correlations between all pairs of channels;
-* *list_of_g_out*: list of str with the same length as *list_of_g* with more readable names of the correlations (optional). E.g., if *list_of_g* contains 'C0+1+2+3+4', then *list_of_g_out* may contain 'sum_first_5ch';
-* *averaging*: list of str describing which correlations must be averaged (optional). Can only be used when *list_of_g=['crossAll']*. In this case, after all correlations have been calculated, one can choose to calculate and store only averaged correlations. Syntax: '**a**x**b**+**c**x**d**+**e**x**f**'
+* *list_of_g_out*: list of str with the same length as *list_of_g* with more readable names of the correlations (optional). E.g., if *list_of_g* contains 'C0+1+2+3+4', then *list_of_g_out* may contain 'sum_first_5ch'. If left emtpy, the names are taken from list_of_g;
+* *averaging*: list of str describing which correlations must be averaged (optional). Can only be used when *list_of_g=['crossAll']*. In this case, after all correlations have been calculated, one can choose to calculate and store only averaged correlations and name them with list_of_g_out. Syntax: '**a**x**b**+**c**x**d**+**e**x**f**', with axb the CCF of detector element a and b. E.g. to only keep two correlations, one being the average of CCF 1x2 and CCF 3x4, and the second one being the average of CCF 5x6, 7x8, and 9x10, use *averaging = ['1x2+3x4', '5x6+7x8+9x10']* and *list_of_g_out=['first_xcorr', 'second_xcorr']*
+
+If your data contains time-traces, use the following code to calculate correlations:
 
 	from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
 	list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
 	G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True, algorithm='multipletau')
 
-G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. *G.central_average* contains the average correlation for the central element over the whole data set.
+If your data contains time-tagged photons, use instead the following code:
+
+	from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate
+	list_of_g = ['central', 'sum3', 'sum5', 'x1112', 'C1+3+7', 'C4+5+6x7+8+9']
+	G, time_trace = correlate(file, list_of_g=list_of_g, accuracy=16, split=10, time_trace=True)
+
+G is an object with 2D arrays (tau, G) for each correlation in list_of_g and each chunk of data, e.g. G.central_chunk0 contains the autocorrelation for the central detector element for the first chunk of data. Correlations are 2D arrays [tau, G] with the lag times in the first column. *G.central_average* contains the average correlation for the central element over the whole data set: *G.central_average = [tau, <G>, \sigma]*
 
 To remove bad chunks of data, e.g. caused by a bright aggregate entering the focal volume, use the following code:
 
