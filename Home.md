@@ -90,6 +90,13 @@ The following arguments are needed:
 * *list_of_g_out*: list of str with the same length as *list_of_g* with more readable names of the correlations (optional). E.g., if *list_of_g* contains 'C0+1+2+3+4', then *list_of_g_out* may contain 'sum_first_5ch'. If left emtpy, the names are taken from list_of_g;
 * *averaging*: list of str describing which correlations must be averaged (optional). Can only be used when *list_of_g=['crossAll']*. In this case, after all correlations have been calculated, one can choose to calculate and store only averaged correlations and name them with list_of_g_out. Syntax: '**a**x**b**+**c**x**d**+**e**x**f**', with axb the CCF of detector element a and b. E.g. to only keep two correlations, one being the average of CCF 1x2 and CCF 3x4, and the second one being the average of CCF 5x6, 7x8, and 9x10, use *averaging = ['1x2+3x4', '5x6+7x8+9x10']* and *list_of_g_out=['first_xcorr', 'second_xcorr']*
 
+The variables list_of_g, list_of_g_out, and averaging can be automatically retrieved for the most common FFS analyses, using
+
+	from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
+	list_of_g, list_of_g_out, averaging = get_corr_input(corrtype='all cross-correlations', det='pda-23')
+
+The options for *corrtype* are: 'all autocorrelations', 'spot-variation fcs', 'spot-variation fcs - extended', 'pair-correlation fcs', or 'all cross-correlations'. The options for *det* are 'square 5x5', 'pda-23', or 'airyscan 32'.
+
 If your data contains time-traces, use the following code to calculate correlations:
 
 	from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
