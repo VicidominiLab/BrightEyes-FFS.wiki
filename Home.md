@@ -168,22 +168,26 @@ The variable *fitresults* contains a list of *N* elements, with *N* = len(list_o
 
 In spot-variation FCS, the diffusion law tau_D vs w0^2 is plotted and fitted with a linear curve to derive the diffusion modality. Here, tau_D is the diffusion time and w0^2 the beam waist squared for each of the three curves, as found in a calibration measurement. For free diffusion, the fit must go through the origin. A positive intercept with the y-axis means anomalous diffusion caused by microdomain formation, a negative intercept anomalous diffusion caused by a meshwork. To check the diffusion law, use:
 
-	taufit = np.asarray([fitresults[i].x[0] for i in range(3)]) # diffusion times in ms for the three curves
-	w0 = np.asarray([220, 290, 364])*1e-3 # beam waists from calibration in micrometer
-	fitresult = fit_curve(taufit, w0**2, 'linear', [1, 1], param=[1, 1], lBounds=[-1e6, -1e6], uBounds=[1e6, 1e6], savefig=0) # use 'linear' for y = a*x + b, param = starting values
+```python
+taufit = np.asarray([fitresults[i].x[0] for i in range(3)]) # diffusion times in ms for the three curves
+w0 = np.asarray([220, 290, 364])*1e-3 # beam waists from calibration in micrometer
+fitresult = fit_curve(taufit, w0**2, 'linear', [1, 1], param=[1, 1], lBounds=[-1e6, -1e6], uBounds=[1e6, 1e6], savefig=0) # use 'linear' for y = a*x + b, param = starting values
+```
 
 Plotting the diffusion law:
 
-	taufitres = np.zeros(len(w0) + 1)
-	taufitres[0] = fitresult.x[1]
-	taufitres[1:] = taufit - fitresult.fun
+```python
+taufitres = np.zeros(len(w0) + 1)
+taufitres[0] = fitresult.x[1]
+taufitres[1:] = taufit - fitresult.fun
 
-	w02fit = np.zeros(len(w0) + 1)
-	w02fit[1:] = w0**2
+w02fit = np.zeros(len(w0) + 1)
+w02fit[1:] = w0**2
 
-	plt.figure()
-	plt.scatter(w0**2, taufit)
-	plt.plot(w02fit, taufitres)
+plt.figure()
+plt.scatter(w0**2, taufit)
+plt.plot(w02fit, taufitres)
+```
 
 ### GUI
 
