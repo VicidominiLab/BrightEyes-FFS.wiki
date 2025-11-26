@@ -3,10 +3,10 @@
 The following detector mappings are assumed. Use the code below to generate the mapping images.
 
 ```python
-from brighteyes_ffs.fcs.plot_corrs_scheme import plot_det_element_nr
-plot_det_element_nr('nsparc')
-plot_det_element_nr('pda-23')
-plot_det_element_nr('airyscan')
+from brighteyes_ffs.fcs.plot_corrs_scheme import plot_det_element_map
+plot_det_element_map('nsparc')
+plot_det_element_map('pda-23')
+plot_det_element_map('airyscan')
 ```
 
 <img width="250" height="250" alt="nsparc_nr" src="https://github.com/user-attachments/assets/9fb50f5d-4e7f-47fe-ba19-cb915d3dc725" />
