@@ -39,5 +39,10 @@ G, time_trace = correlate_file(file, list_of_g, accuracy, split, time_trace, lis
 <img width="250" height="250" alt="pda23_autocorr" src="https://github.com/user-attachments/assets/f9e349da-5fac-412f-b7e5-15cd09c7451e" />
 <img width="250" height="250" alt="airyscan_autocorr" src="https://github.com/user-attachments/assets/1f192ead-c624-4af1-b8e3-ea6abfa79ce7" />
 
+## Spot-variation FCS
+<img width="400" height="200" alt="nsparc_svfcs" src="https://github.com/user-attachments/assets/2341a9b5-b536-4364-a1d2-3fdd24edf814" />
+<img width="400" height="200" alt="pda23_svfcs" src="https://github.com/user-attachments/assets/60fbde53-3999-4d9c-a594-325ad148a46f" />
+<img width="400" height="200" alt="airyscan_svfcs" src="https://github.com/user-attachments/assets/3f9a8418-f644-4bdb-9823-d74f5c32f82d" />
+
 
 <img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
