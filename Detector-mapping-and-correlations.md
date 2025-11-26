@@ -61,6 +61,8 @@ Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to 
 
 ## Pair-correlation FCS
 
+Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functions with the central detector element.
+
 <img width="500" height="100" alt="nsparc_paircorr" src="https://github.com/user-attachments/assets/72361796-fb34-401a-a79f-9cd1c37140be" />
 <br>
 <img width="300" height="100" alt="pda23_paircorr" src="https://github.com/user-attachments/assets/126e4c18-f71b-468d-ac52-7a90adac081a" />
