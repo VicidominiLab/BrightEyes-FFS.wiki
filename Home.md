@@ -145,18 +145,21 @@ global_param = np.asarray([True,  True,  False, False, False, False, True,  True
 lbounds      = np.asarray([1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12, 1e-12]) # lower bounds in case of fit
 ubounds      = np.asarray([1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12,  1e12])  # upper bounds in case of fit
 
-rho_all = [72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0] # nm
-start_idx = 350
-stop_idx = 700
+rho_all = [72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0, 72.0, 144.0] # distance between focal volumes (nm)
+start_idx = 350 # start index for the fit
+stop_idx = 700 # stop index for the fit
 
+# Make a 2D array (Np x Nc) with Np the number of parameters and Nc the number of curves that need to be fitted simultaneously
 param = np.zeros((len(fit_info), len(list_of_g_out)))
 for i, corr in enumerate(list_of_g_out):
     param[:, i] = np.asarray([1, 50, 200, 5.0, rho_all[i], 0, 0, 0, 0]) # starting values
 
-G_all, tau, weights = G.get_av_corrs(list_of_g_out)
+# Get all average correlations
+G_all, tau, G_std = G.get_av_corrs(list_of_g_out)
 
+# Perform fit
 fitresult = fcs_fit(G_all[start_idx:stop_idx,:], tau[start_idx:stop_idx], my_fit_fun, fit_info, param,
-                   lbounds, ubounds, plotInfo=-1, global_param=global_param, weights=1+0*weights[start_idx:stop_idx,:])
+                   lbounds, ubounds, plotInfo=-1, global_param=global_param)
 
 print('All 9 values for all 12 curves:')
 print_table(fitresult.x)
