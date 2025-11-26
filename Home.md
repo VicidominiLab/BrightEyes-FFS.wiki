@@ -138,6 +138,28 @@ The library *fcs_fit* contains several fit functions. It requires the following 
 * *param*: 1D float array containing the starting values for all parameters. If multiple ACFs are fitted simultaneously, *param* is a 2D array [param, curve].
 * *global_param*: 1D boolean array containing containing 0s and 1s for parameters that can be different or must be the same across different ACFs, respectively. Only needed when multiple curves are fitted simultaneously.
 
+Example of fitting individual curves, e.g. as done in spot-variation FCS:
+
+```python
+sstart_idx = 2 # start index of the fit
+stop_idx = 141 # stop index
+
+fitfun = 'fitfun_2c'
+fit_info = np.asarray([1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]) # fit N and tauD (we fit with one component)
+lBounds  = np.asarray([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])*(-1e6) # lower bounds for all parameters
+uBounds  = np.asarray([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])*(1e6) # upper bounds for all parameters
+param    = np.asarray([1.0, 1, 1, 1, 0, 0, 1, 5, 0, 0, 0]) # starting values for all parameters
+
+Gall, tau, Gstd = G.get_av_corrs(G.list_of_g_out, av='_averageX')
+Gall = Gall[start_idx:stop_idx,:]
+tau = tau[start_idx:stop_idx]
+
+fitresults = []
+for i in range(len(list_of_g)):
+    fitresult = fcs_fit(Gall[:, i], tau, fitfun, fit_info, param, lBounds, uBounds, plotInfo=-1)
+    fitresults.append(fitresult)
+```
+
 ```python
 from brighteyes_ffs.fcs.fcs_fit import fcs_fit_dualfocus as my_fit_fun
 # order of parameters:     N      D      w0     SF     rhox   rhoy   vx     vy     offset
