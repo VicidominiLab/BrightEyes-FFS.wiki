@@ -1,6 +1,11 @@
 # Detector mapping
 
+```python
 from brighteyes_ffs.fcs.plot_corrs_scheme import plot_det_element_nr
+plot_det_element_nr('nsparc')
+plot_det_element_nr('pda-23')
+plot_det_element_nr('airyscan')
+```
 
 <img width="250" height="250" alt="nsparc_nr" src="https://github.com/user-attachments/assets/9fb50f5d-4e7f-47fe-ba19-cb915d3dc725" />
 <img width="250" height="250" alt="pda23_nr" src="https://github.com/user-attachments/assets/81e447ad-b7e2-43e3-a917-1004079d5c91" />
