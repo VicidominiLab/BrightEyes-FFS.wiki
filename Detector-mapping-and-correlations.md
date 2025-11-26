@@ -47,5 +47,8 @@ Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the fo
 <img width="250" height="125" alt="pda23_svfcs" src="https://github.com/user-attachments/assets/60fbde53-3999-4d9c-a594-325ad148a46f" />
 <img width="250" height="125" alt="airyscan_svfcs" src="https://github.com/user-attachments/assets/3f9a8418-f644-4bdb-9823-d74f5c32f82d" />
 
+## Spot-variation FCS - extended version
+
+Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to sum over the following elements before calculating the autocorrelations.
 
 <img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
