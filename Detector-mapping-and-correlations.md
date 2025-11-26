@@ -70,8 +70,11 @@ Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functi
 <img width="400" height="100" alt="airyscan_paircorr" src="https://github.com/user-attachments/assets/c3b506ee-65a2-4d43-8415-8c7c906c3cdd" />
 
 ## All cross-correlations with symmetry averaging
+<img width="600" height="700" alt="nsparc_xcorr" src="https://github.com/user-attachments/assets/73c911c7-8324-47fc-93ba-e0637afce258" />
+<img width="600" height="200" alt="pda23_xcorr" src="https://github.com/user-attachments/assets/d64266f1-0ee0-499d-8829-f637fab7eb05" />
 
-asdf
+<img width="600" height="200" alt="airyscan_xcorr" src="https://github.com/user-attachments/assets/64f050a6-2d7d-495a-82b5-096c084014f5" />
+
 
 ## XCorr
 
