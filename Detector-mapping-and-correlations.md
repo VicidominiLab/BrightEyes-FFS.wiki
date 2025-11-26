@@ -73,15 +73,13 @@ Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functi
 
 Use *corrtype = 'xcorr'* to calculate all cross-correlation functions (CCFs) between (almost) all pairs of detector elements and average over CCFs that correspond to identical spatial shifts between the two elements of the pair. Suitable for checking diffusion anisotropy.
 
-Nsparc
+### Nsparc
 <img width="600" height="700" alt="nsparc_xcorr" src="https://github.com/user-attachments/assets/73c911c7-8324-47fc-93ba-e0637afce258" />
 
-<br>
-PDA-23
+### PDA-23
 <img width="600" height="200" alt="pda23_xcorr" src="https://github.com/user-attachments/assets/d64266f1-0ee0-499d-8829-f637fab7eb05" />
 
-<br>
-Airyscan
+### Airyscan
 <img width="600" height="200" alt="airyscan_xcorr" src="https://github.com/user-attachments/assets/64f050a6-2d7d-495a-82b5-096c084014f5" />
 
 
