@@ -1,5 +1,7 @@
 # Detector mapping
 
+The following detector mappings are assumed. Use the code below to generate the mapping images.
+
 ```python
 from brighteyes_ffs.fcs.plot_corrs_scheme import plot_det_element_nr
 plot_det_element_nr('nsparc')
