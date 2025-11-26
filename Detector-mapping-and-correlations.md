@@ -51,4 +51,12 @@ Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the fo
 
 Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to sum over the following elements before calculating the autocorrelations.
 
+<img width="400" height="100" alt="nsparc_svfcs_ext" src="https://github.com/user-attachments/assets/e9ec733b-a6bd-454f-8d7c-9be2cd71e39f" />
+
+<img width="400" height="100" alt="pda23_svfcs_ext" src="https://github.com/user-attachments/assets/91a5ebfc-5998-4208-8d8e-dfdc5ffaa058" />
+
+<img width="400" height="100" alt="airyscan_svfcs_ext" src="https://github.com/user-attachments/assets/32c528b4-cbdf-48ed-9e19-4cc8ee64ad68" />
+
+
+
 <img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
