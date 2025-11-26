@@ -62,8 +62,9 @@ Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to 
 ## Pair-correlation FCS
 
 <img width="500" height="100" alt="nsparc_paircorr" src="https://github.com/user-attachments/assets/72361796-fb34-401a-a79f-9cd1c37140be" />
-
+<br>
 <img width="300" height="100" alt="pda23_paircorr" src="https://github.com/user-attachments/assets/126e4c18-f71b-468d-ac52-7a90adac081a" />
+<br>
 <img width="400" height="100" alt="airyscan_paircorr" src="https://github.com/user-attachments/assets/c3b506ee-65a2-4d43-8415-8c7c906c3cdd" />
 
 
