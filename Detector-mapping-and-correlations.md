@@ -85,6 +85,4 @@ Use *corrtype = 'xcorr'* to calculate all cross-correlation functions (CCFs) bet
 
 ## All cross-correlations (without symmetry averaging)
 
-Use *corrtype = 'crossall-ext'* to calculate all CCFs between all pairs of detector elements. Suitable for calibration-free FCS measurements on freely diffusing molecules. Suitable for checking diffusion anisotropy.
-
-<img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
+Use *corrtype = 'crossall-ext'* to calculate all CCFs between all pairs of detector elements. Suitable for calibration-free FCS measurements with or without flow.
