@@ -102,5 +102,19 @@ etc. for a total of 23x23 CCFs.
 <br>
 etc. for a total of 32x32 CCFs.
 
+## Summary
 
+The following values for *corrtype* are accepted:
 
+* 'all autocorrelations' or 'fcs': calculate the ACF for each element
+* 'spot-variation fcs' or 'svfcs': spot-variation FCS
+* 'spot-variation fcs - extended' or 'svfcs-ext': extended version of spot-variation FCS
+* 'pair-correlation fcs': CCFs with central element, symmetry averaged
+* 'all cross-correlations', 'cross-correlation ffs', 'xcorr', 'xcorrs' or 'crossall': all CCFs between all elements, symmetry averaged
+* 'crossall-ext': all CCFs between all elements, no averaging applied
+
+The following values for *det* are accepted:
+
+* 'square 5x5' or 'nsparc': for 5x5 square array detector
+* 'pda-23', 'luminosa' or 'pda23: for 23 element hexagonal detector, with element numbering from 9 to 31
+* 'airyscan' or 'airyscan 32': for 32 elements hexagonal detector
