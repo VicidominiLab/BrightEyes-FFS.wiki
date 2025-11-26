@@ -40,6 +40,9 @@ G, time_trace = correlate_file(file, list_of_g, accuracy, split, time_trace, lis
 <img width="250" height="250" alt="airyscan_autocorr" src="https://github.com/user-attachments/assets/1f192ead-c624-4af1-b8e3-ea6abfa79ce7" />
 
 ## Spot-variation FCS
+
+Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the following elements before calculating the autocorrelations.
+
 <img width="250" height="125" alt="nsparc_svfcs" src="https://github.com/user-attachments/assets/2341a9b5-b536-4364-a1d2-3fdd24edf814" />
 <img width="250" height="125" alt="pda23_svfcs" src="https://github.com/user-attachments/assets/60fbde53-3999-4d9c-a594-325ad148a46f" />
 <img width="250" height="125" alt="airyscan_svfcs" src="https://github.com/user-attachments/assets/3f9a8418-f644-4bdb-9823-d74f5c32f82d" />
