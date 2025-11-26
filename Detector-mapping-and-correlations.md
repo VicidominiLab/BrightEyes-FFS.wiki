@@ -22,6 +22,8 @@ Use *corrtype = 'all autocorrelations'* to calculate the autocorrelations of all
 ```python
 from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
 from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
+from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate_file
+
 det = 'nsparc' # or 'pda-23' or 'airyscan'
 corrtype = 'all autocorrelations'
 list_of_g, list_of_g_out, averaging = get_corr_input(corrtype=corrtype , det=det)
