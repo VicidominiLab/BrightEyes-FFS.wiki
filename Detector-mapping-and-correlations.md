@@ -16,10 +16,17 @@ plot_det_element_map('airyscan')
 # Commonly-used correlations
 
 ## Autocorrelations of all elements
+
+```python
+from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
+det = 'nsparc' # or 'pda-23' or 'airyscan'
+corrtype = 'all autocorrelations'
+list_of_g, list_of_g_out, averaging = get_corr_input(corrtype=corrtype , det=det)
+plot_correlations_microimage(det, list_of_g, list_of_g_out, averaging, figsize=(4,4), savefig='my_figure.png')
+```
+
 <img width="250" height="250" alt="nsparc_autocorr" src="https://github.com/user-attachments/assets/632bea9a-7eae-4b31-89fe-f776adb3b717" />
-
 <img width="250" height="250" alt="pda23_autocorr" src="https://github.com/user-attachments/assets/f9e349da-5fac-412f-b7e5-15cd09c7451e" />
-
 <img width="250" height="250" alt="airyscan_autocorr" src="https://github.com/user-attachments/assets/1f192ead-c624-4af1-b8e3-ea6abfa79ce7" />
 
 
