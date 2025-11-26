@@ -116,5 +116,5 @@ The following values for *corrtype* are accepted:
 The following values for *det* are accepted:
 
 * 'square 5x5' or 'nsparc': for 5x5 square array detector
-* 'pda-23', 'luminosa' or 'pda23: for 23 element hexagonal detector, with element numbering from 9 to 31
+* 'pda-23', 'luminosa' or 'pda23': for 23 element hexagonal detector, with element numbering from 9 to 31
 * 'airyscan' or 'airyscan 32': for 32 elements hexagonal detector
