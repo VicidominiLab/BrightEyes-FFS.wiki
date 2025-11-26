@@ -87,11 +87,17 @@ Use *corrtype = 'xcorr'* to calculate all cross-correlation functions (CCFs) bet
 
 Use *corrtype = 'crossall-ext'* to calculate all CCFs between all pairs of detector elements. Suitable for calibration-free FCS measurements with or without flow.
 
+### Nsparc
 <img width="500" height="500" alt="nsparc_xcorrs_png" src="https://github.com/user-attachments/assets/c9aa6ec6-1100-4b39-8eb5-d3009d61cd56" />
+etc. for a total of 25x25 CCFs.
 
+### PDA-23
 <img width="500" height="500" alt="pda23_xcorrs" src="https://github.com/user-attachments/assets/0de2b61c-facb-4d50-af2c-d667c9b7c88d" />
+etc. for a total of 23x23 CCFs.
 
+### Airyscan
 <img width="500" height="500" alt="airyscan_xcorrs" src="https://github.com/user-attachments/assets/63e82ca1-9d86-4813-9b2f-d72a4b24ba9b" />
+etc. for a total of 32x32 CCFs.
 
 
 
