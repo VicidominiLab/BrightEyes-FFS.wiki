@@ -71,15 +71,19 @@ Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functi
 
 ## All cross-correlations with symmetry averaging
 
-Use *corrtype = 'xcorr'* to calculate all cross-correlation functions (CCFs) between (almost) all pairs of detector elements and average over CCFs that correspond to identical spatial shifts between the two elements of the pair. Suitable for calibration-free FCS measurements on freely diffusing molecules.
+Use *corrtype = 'xcorr'* to calculate all cross-correlation functions (CCFs) between (almost) all pairs of detector elements and average over CCFs that correspond to identical spatial shifts between the two elements of the pair. Suitable for checking diffusion anisotropy.
 
 <img width="600" height="700" alt="nsparc_xcorr" src="https://github.com/user-attachments/assets/73c911c7-8324-47fc-93ba-e0637afce258" />
 <br>
+
 <img width="600" height="200" alt="pda23_xcorr" src="https://github.com/user-attachments/assets/d64266f1-0ee0-499d-8829-f637fab7eb05" />
+
 <br>
 <img width="600" height="200" alt="airyscan_xcorr" src="https://github.com/user-attachments/assets/64f050a6-2d7d-495a-82b5-096c084014f5" />
 
 
-## XCorr
+## All cross-correlations (without symmetry averaging)
+
+Use *corrtype = 'crossall-ext'* to calculate all CCFs between all pairs of detector elements. Suitable for calibration-free FCS measurements on freely diffusing molecules. Suitable for checking diffusion anisotropy.
 
 <img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
