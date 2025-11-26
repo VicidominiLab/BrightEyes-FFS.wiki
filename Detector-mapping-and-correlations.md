@@ -41,7 +41,7 @@ G, time_trace = correlate_file(file, list_of_g, accuracy, split, time_trace, lis
 
 ## Spot-variation FCS
 
-Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the following elements before calculating the autocorrelations.
+Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the following elements before calculating the autocorrelations. Suitable for checking the diffusion mode (free or anomalous, and which type of anomalous).
 
 <img width="300" height="150" alt="nsparc_svfcs" src="https://github.com/user-attachments/assets/2341a9b5-b536-4364-a1d2-3fdd24edf814" />
 <br>
@@ -51,7 +51,7 @@ Use *corrtype = 'spot-variation fcs'* or *corrtype = 'svfcs'* to sum over the fo
 
 ## Spot-variation FCS - extended version
 
-Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to sum over the following elements before calculating the autocorrelations.
+Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to sum over the following elements before calculating the autocorrelations. Suitable for checking the diffusion mode (free or anomalous, and which type of anomalous).
 
 <img width="400" height="100" alt="nsparc_svfcs_ext" src="https://github.com/user-attachments/assets/e9ec733b-a6bd-454f-8d7c-9be2cd71e39f" />  
 <br>
@@ -61,7 +61,7 @@ Use *corrtype = 'spot-variation fcs - extended'* or *corrtype = 'svfcs-ext'* to 
 
 ## Pair-correlation FCS
 
-Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functions with the central detector element.
+Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functions with the central detector element. Suitable for calibration-free FCS measurements on freely diffusing molecules.
 
 <img width="500" height="100" alt="nsparc_paircorr" src="https://github.com/user-attachments/assets/72361796-fb34-401a-a79f-9cd1c37140be" />
 <br>
@@ -69,7 +69,9 @@ Use *corrtype = 'pair-correlation fcs'* to calculate the pair-correlation functi
 <br>
 <img width="400" height="100" alt="airyscan_paircorr" src="https://github.com/user-attachments/assets/c3b506ee-65a2-4d43-8415-8c7c906c3cdd" />
 
+## All cross-correlations with symmetry averaging
 
+asdf
 
 ## XCorr
 
