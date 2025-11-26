@@ -1,6 +1,6 @@
 # Detector mapping
 
-The following detector mappings are assumed. Use the code below to generate the mapping images.
+The following detector mappings are assumed. Use the following code to generate the mapping images shown below:
 
 ```python
 from brighteyes_ffs.fcs.plot_corrs_scheme import plot_det_element_map
@@ -17,12 +17,20 @@ plot_det_element_map('airyscan')
 
 ## Autocorrelations of all elements
 
+Use *corrtype = 'all autocorrelations'* to calculate the autocorrelations of all detector elements.
+
 ```python
+from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
 from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
 det = 'nsparc' # or 'pda-23' or 'airyscan'
 corrtype = 'all autocorrelations'
 list_of_g, list_of_g_out, averaging = get_corr_input(corrtype=corrtype , det=det)
+
+# graphic representation of what will be calculated (identical to images below)
 plot_correlations_microimage(det, list_of_g, list_of_g_out, averaging, figsize=(4,4), savefig='my_figure.png')
+
+# calculate correlations
+G, time_trace = correlate_file(file, list_of_g, accuracy, split, time_trace, list_of_g_out, averaging)
 ```
 
 <img width="250" height="250" alt="nsparc_autocorr" src="https://github.com/user-attachments/assets/632bea9a-7eae-4b31-89fe-f776adb3b717" />
