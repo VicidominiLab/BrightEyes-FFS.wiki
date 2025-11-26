@@ -15,4 +15,12 @@ plot_det_element_map('airyscan')
 
 # Commonly-used correlations
 
+## Autocorrelations of all elements
+<img width="250" height="250" alt="nsparc_autocorr" src="https://github.com/user-attachments/assets/632bea9a-7eae-4b31-89fe-f776adb3b717" />
+
+<img width="250" height="250" alt="pda23_autocorr" src="https://github.com/user-attachments/assets/f9e349da-5fac-412f-b7e5-15cd09c7451e" />
+
+<img width="250" height="250" alt="airyscan_autocorr" src="https://github.com/user-attachments/assets/1f192ead-c624-4af1-b8e3-ea6abfa79ce7" />
+
+
 <img width="800" height="240" alt="pda23_crossall" src="https://github.com/user-attachments/assets/51fa6fc1-c6ff-4965-a8e8-abc471e95f62" />
