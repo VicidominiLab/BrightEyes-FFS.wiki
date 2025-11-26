@@ -167,6 +167,8 @@ for i, corr in enumerate(list_of_g):
     print(f"tau_D = {fitresult.x[1]:.2f} ms\n")
 ```
 
+Fitresult.x contains all output parameters (both fitted and fixed) and fitresult.fun the residuals.
+
 To fit multiple curves simultaneously, as done in cross-correlation FFS, use:
 
 ```python
