@@ -110,8 +110,8 @@ The following values for *corrtype* are accepted:
 * 'spot-variation fcs' or 'svfcs': spot-variation FCS
 * 'spot-variation fcs - extended' or 'svfcs-ext': extended version of spot-variation FCS
 * 'pair-correlation fcs': CCFs with central element, symmetry averaged
-* 'all cross-correlations', 'cross-correlation ffs', 'xcorr', 'xcorrs' or 'crossall': all CCFs between all elements, symmetry averaged
-* 'crossall-ext': all CCFs between all elements, no averaging applied
+* 'all cross-correlations', 'cross-correlation ffs', 'xcorr', 'xcorrs' or 'crossAll': all CCFs between all elements, symmetry averaged
+* 'crossAll-ext': all CCFs between all elements, no averaging applied
 
 The following values for *det* are accepted:
 
