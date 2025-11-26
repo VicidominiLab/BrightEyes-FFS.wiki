@@ -158,7 +158,16 @@ fitresults = []
 for i in range(len(list_of_g)):
     fitresult = fcs_fit(Gall[:, i], tau, fitfun, fit_info, param, lBounds, uBounds, plotInfo=-1)
     fitresults.append(fitresult)
+
+# print fit result
+for i, corr in enumerate(list_of_g):
+    fitresult = fitresults[i]
+    print(corr)
+    print(f"N = {fitresult.x[0]:.2f}")
+    print(f"tau_D = {fitresult.x[1]:.2f} ms\n")
 ```
+
+To fit multiple curves simultaneously, as done in cross-correlation FFS, use:
 
 ```python
 from brighteyes_ffs.fcs.fcs_fit import fcs_fit_dualfocus as my_fit_fun
