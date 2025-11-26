@@ -102,7 +102,7 @@ etc. for a total of 23x23 CCFs.
 <br>
 etc. for a total of 32x32 CCFs.
 
-## Summary
+# Summary
 
 The following values for *corrtype* are accepted:
 
