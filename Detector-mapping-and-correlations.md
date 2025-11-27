@@ -15,6 +15,14 @@ plot_det_element_map('airyscan')
 
 # Commonly-used correlations
 
+Each panel in each figure below represents a single ACF or CCF, or an average over multiple CCFs.
+
+Legend:
+* Colored detector element without arrow: autocorrelation of this element
+* Colored detector element with arrow starting or ending there: cross-correlation between the two elements connected by the arrow
+* Dark grey colored detector element: element not used for this specific ACF/CCF but it is used in other ACFS/CCFs in this type of analysis
+* Light grey colored detector element: element is not used at all in this analysis
+
 ## Autocorrelations of all elements
 
 Use *corrtype = 'all autocorrelations'* to calculate the autocorrelations of all detector elements.
