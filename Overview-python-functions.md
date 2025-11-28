@@ -1,0 +1,50 @@
+def fcs_load_and_corr_split(fname, list_of_g=['central', 'sum3', 'sum5'], accuracy=16, split=10, binsize=1, time_trace=False, metadata=None, root=0, list_of_g_out=None, averaging=None, algorithm='multipletau'):
+    """
+    Load data from a file in chunks and calculate correlations.
+
+    Parameters
+    ----------
+    fname : string
+        File name.
+    list_of_g : list, optional
+        List of correlations to be calculated.
+        The default is ['central', 'sum3', 'sum5'].
+    accuracy : int, optional
+        Accuracy of the autocorrelation function. The default is 16.
+    split : float, optional
+        Number of traces to split the data into
+        E.g. split=10 will divide a 60 second stream in 10 six second
+        traces and calculate G for each individual trace. The default is 10.
+    binsize : int, optional
+        Bin the data in bins of size binsize, only used for pch analysis
+    time_trace : boolean, optional
+        see output. The default is False.
+    metadata : None or object, optional
+        if None: metadata is extracted from .txt info file
+        if metadata Object: meta is given as input parameter. The default is None.
+    root : int, optional
+        used for GUI only to pass progress. The default is 0.
+    averaging : list of strings
+        used to average cross correlations, e.g.
+        averaging = ['14x12+15x3', '10x12+9x3', '12x14+3x15']
+        averages the xcorr between ch14x12 and ch15x13 and saves them
+        in a field with name from "list_of_g_out". THe length of averaging list
+        and list_of_g_out must be the same
+    list_of_g_out : list of strings, optional
+        used for GUI only. The default is None.
+    algorithm : string
+        Which algorithm to use for calculating G:
+            "multipletau": calculate G in time domain
+            "wiener-khinchin": calculate G using fft
+
+    Returns
+    -------
+    G : object
+        Object with all autocorrelations
+        E.g. G.central contains the array with the central detector
+        element autocorrelation.
+    data : np.array()
+        if time_trace == False: last chunk of raw data
+        if time_trace == True: full time trace binned: [Nx25] array.
+
+    """
