@@ -1,3 +1,4 @@
+```python
 def fcs_load_and_corr_split(fname, list_of_g=['central', 'sum3', 'sum5'], accuracy=16, split=10, binsize=1, time_trace=False, metadata=None, root=0, list_of_g_out=None, averaging=None, algorithm='multipletau'):
     """
     Load data from a file in chunks and calculate correlations.
@@ -48,3 +49,4 @@ def fcs_load_and_corr_split(fname, list_of_g=['central', 'sum3', 'sum5'], accura
         if time_trace == True: full time trace binned: [Nx25] array.
 
     """
+```
