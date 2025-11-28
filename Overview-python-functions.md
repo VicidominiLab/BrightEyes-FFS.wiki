@@ -1,3 +1,11 @@
+# Calculating correlations
+
+## For intensity time-traces
+
+```python
+from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split
+```
+
 ```python
 def fcs_load_and_corr_split(fname,
     list_of_g=['central', 'sum3', 'sum5'],
