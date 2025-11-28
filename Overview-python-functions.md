@@ -68,3 +68,57 @@ def fcs_load_and_corr_split(fname,
 
     """
 ```
+
+## For photon time-tagging data
+
+```python
+from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr
+```
+
+```python
+def atimes_file_2_corr(fname,
+    list_of_g=['central', 'sum3', 'sum5'],
+    accuracy=16,
+    split=10,
+    time_trace=False,
+    root=0,
+    list_of_g_out=None,
+    averaging=None):
+    """
+    Calculate correlations between several photon streams with arrival times
+    stored in an h5 or ptu TCSPC file
+
+    Parameters
+    ----------
+    fname : str
+        Path to the file
+    list_of_g : list
+        List of correlations to calculate
+        e.g. [4, 12, 'sum3', 'sum5', 'x1011'] or ['crossAll']
+    accuracy : float, optional
+        Accuracy with which to calculate G. The default is 50.
+    root : int, optional
+        used for GUI only to pass progress. The default is 0.
+    averaging : list of strings
+        used to average cross correlations, e.g.
+        averaging = ['14x12+15x3', '10x12+9x3', '12x14+3x15']
+        averages the xcorr between ch14x12 and ch15x13 and saves them
+        in a field with name from "list_of_g_out". THe length of averaging list
+        and list_of_g_out must be the same
+    split : float, optional
+        Chunks size (s) with which to split the data. The default is 10.
+    time_trace : boolean
+        If true, return also the time trace
+    list_of_g_out : list of strings, optional
+        Names of the correlation curves. The default is None.
+
+    Returns
+    -------
+    G : object
+        object with [N x 2] matrices with tau and G values
+    data : np.array(1000 x Nc)
+        2D array with the photon time traces for each channel
+        The full time trace is compressed into 1000 points per channel
+
+    """
+```
