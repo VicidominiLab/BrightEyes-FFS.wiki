@@ -169,3 +169,38 @@ def atimes_file_2_corr(fname,
 
     """
 ```
+
+# Filtering correlation segments
+
+```python
+from brighteyes_ffs.fcs.fcs2corr import fcs_av_chunks
+```
+
+```python
+def fcs_av_chunks(G, listOfChunks):
+    """
+    Average for each correlation mode the chunks given in listOfChunks.
+    Used to calculate the average correlation for the good chunks only.
+
+    Parameters
+    ----------
+    G : object
+        Correlations object that contains all correlations.
+    listOfChunks : list
+        List with chunk numbers used for the calculation of the average
+        e.g. [1, 3, 4, 7].
+
+    Returns
+    -------
+    G : object
+        Same object as input but with the additional fields
+        G.det10_F0_averageX
+        G.sum3_F0_averageX
+        G.sum5_F0_averageX
+        G.det10_F1_averageX
+        ...
+        where the averages are calculated over the listed chunks only.
+
+    """
+
+```
