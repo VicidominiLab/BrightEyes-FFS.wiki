@@ -1,5 +1,52 @@
 # Calculating correlations
 
+## Correlation settings
+
+```python
+from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
+```
+
+```python
+def get_corr_input(corrtype, det):
+    """
+    Make input for correlation calculation by using predefined keywords.
+    The output of this function can be used in atimes_file_2_corr()
+    which takes list_of_g, list_of_g_out, and averaging as input parameters
+
+    In other words, the function atimes_file_2_corr needs several input
+    parameters describing which correlations to calculate, over which to
+    average, and what their output names should be. Instead of manually entering
+    these parameters, you can use this function, which contains the most used
+    correlation and detector types.
+
+    Parameters
+    ----------
+    corrtype : str
+        Describe which correlation to calculate. Either
+        'all autocorrelations'
+        'spot-variation fcs'
+        'spot-variation fcs - extended'
+        'pair-correlation fcs'
+        'all cross-correlations'
+        
+    det : str
+        Describe which detector is used. Either
+        'square 5x5'
+        'pda-23'
+        'airyscan 32'
+        
+    Returns
+    -------
+    list_of_g : list of str
+        Describes all correlations that need to be calculated.
+    list_of_g_out : list of str
+        Gives user-friendly names to these correlations.
+    averaging : list of str
+        Describes which correlations need to be averaged.
+
+    """
+```
+
 ## For intensity time-traces
 
 ```python
