@@ -178,6 +178,7 @@ G.average_chunks(list_of_chunks)
     """
     Average for each correlation mode the chunks given in listOfChunks.
     Used to calculate the average correlation for the good chunks only.
+    In-place function.
 
     Parameters
     ----------
@@ -187,10 +188,7 @@ G.average_chunks(list_of_chunks)
         List with chunk numbers used for the calculation of the average
         e.g. [1, 3, 4, 7].
 
-    Returns
-    -------
-    G : object
-        Same object as input but with the additional fields
+    The following fields are added to G:
         G.det10_F0_averageX
         G.sum3_F0_averageX
         G.sum5_F0_averageX
