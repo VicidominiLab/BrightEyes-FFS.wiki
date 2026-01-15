@@ -178,7 +178,7 @@ G.average_chunks(list_of_chunks)
     """
     Average for each correlation mode the chunks given in listOfChunks.
     Used to calculate the average correlation for the good chunks only.
-    In-place function.
+    In-place method of the Correlations class.
 
     Parameters
     ----------
