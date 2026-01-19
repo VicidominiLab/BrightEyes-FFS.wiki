@@ -172,6 +172,56 @@ def atimes_file_2_corr(fname,
 
 # Filtering correlation segments
 
+All correlations of a certain type (e.g. 'sum 5x5') of a single measurement are sorted from best chunk to worst chunk, based on how much the correlation of each chunk deviates from the average. The indices of the 'good' segments, defined as the best xx percent, are returned.
+
+```python
+def good_chunks_from_g_obj(G, filt='sum5', f_acc=0.66):
+    """
+    Check for bad chunks in autocorrelations object
+
+    Parameters
+    ----------
+    G : Correlations object
+        Object with fields for correlation curves, e.g. G.sum5_chunk0.
+    filt : str, optional
+        Choose which correlation type to use for filtering. The default is 'sum5'.
+    f_acc : float, optional
+        Acceptance ratio. The default is 0.66, meaning that the 1/3 worst
+        correlation curves are rejected. Quality is defined as how close to the
+        mean a curve is
+
+    Returns
+    -------
+    idx : list
+        List with the indices of the good chunks
+
+    """
+```
+
+The function makes use of:
+
+```python
+def sort_g_array(G, optimize=True):
+    """
+    Automated suppression of artifacts in FCS data
+    based on the article by Ries et al., Opt. Express, 2010.
+    
+    Parameters:
+    G : np.ndarray
+        2D array (m x n) with each column containing an autocorrelation curve
+        (m lag time points, n curves).
+        
+    Returns:
+    indsorted : np.ndarray
+        List of the indices from best to worst correlation.
+    Gsorted : np.ndarray
+        Sorted autocorrelation array from low to high deviation.
+    dGmArray : np.ndarray
+        Sorted autocorrelation deviations from low to high.
+    
+    """
+```
+
 ```python
 G.average_chunks(list_of_chunks)
 
