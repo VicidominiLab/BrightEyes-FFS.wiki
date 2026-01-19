@@ -249,5 +249,61 @@ G.average_chunks(list_of_chunks)
         where the averages are calculated over the listed chunks only.
 
     """
+```
 
+
+# Fitting correlations
+
+```python
+def fcs_fit(Gexp, tau, fitfun, fit_info, param, lBounds, uBounds, plotInfo, savefig=0, plotTau=True, weights=1, global_param=None):
+    """
+    Fit experimental fcs data to the analytical model
+    Assuming 3D diffusion in a Gaussian focal volume
+    No triplet state assumed
+
+    Parameters
+    ----------
+    Gexp : 1D numpy array
+        Vector with experimental autocorrelation curve (G).
+    tau : 1D numpy array
+        Vector with lag times [s].
+    fitfun : string or function
+        Fit function (either string or the actual function)
+        'fitfun_2c'           Fit two components
+        'fitfun_dualfocus'    Fit two-focus fcs
+        'fitfun_circfcs'      Circular scanning-fcs.
+        'fitfun_free_diffusion_2d'
+        'fcs_analytical_2c_anomalous'
+    fit_info : 1D numpy array
+        np.array boolean vector with [N, tauD, SP, offset, 1e6*A, B, vx, vy,...]
+        1 if this value has to be fitted
+        0 if this value is fixed during the fit.
+    param : 1D numpy array
+        np.array vector with start values for [N, tauD, SP, offset, A, B, vx, vy]
+        A ~ 1e6*2.5e-8
+        B ~ -1.05.
+    lBounds : 1D numpy array
+        Lower bounds for ALL parameters.
+    uBounds : 1D numpy array
+        Upper bounds for ALL parameters.
+    plotInfo : string
+        "central", "sum3", or "sum5". Determines only the color of the plot
+        -1 to not plot the figure.
+    savefig : scalar or string, optional
+        0 to not plot but not save the figure
+        file name with extension to save as "png" or "eps". The default is 0.
+    plotTau : boolean, optional
+        Plot option. The default is True.
+    weights : int or 1D np.array(), optional
+        Weights for the fit. The default is 1.
+
+    Returns
+    -------
+    fitresult : object
+        Output of least_squares
+        fitresult.x: parameter results (both fitted and fixed)
+            tauD in [ms].
+        fitresult.fun: residuals
+
+    """
 ```
