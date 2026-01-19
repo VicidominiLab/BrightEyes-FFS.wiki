@@ -222,6 +222,8 @@ def sort_g_array(G, optimize=True):
     """
 ```
 
+Average the correlations of the good chunks only to get the final correlation used for fitting:
+
 ```python
 G.average_chunks(list_of_chunks)
 
