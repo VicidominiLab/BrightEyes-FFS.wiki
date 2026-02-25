@@ -477,44 +477,44 @@ def fcs_fit(Gexp, tau, fitfun, fit_info, param, lBounds, uBounds, plotInfo, save
 
 # Fitting the diffusion law
 
+Fitting and plotting the diffusion law can be done in one step using plot_difflaw.
+
 ```python
-def fit_curve(y, x, fitfun, fitInfo, param, lBounds, uBounds, savefig=0):
+from brighteyes_ffs.fcs.plots import plot_difflaw
+```
+
+```python
+def plot_difflaw(taufit, w0, fig=None, ax=None, figsize=None, cmap='viridis', return_fig=False):
     """
-    Fit 1D curve with a power law y = A * B^x + C or other function
+    Plot diffusion law
 
     Parameters
     ----------
-    y : np.array()
-        Vector with y values.
-    x : np.array()
-        Vector with x values.
-    fitfun : str
-        Fit function
-        'powerlaw'           A * B^x + C
-        'exp'                A * exp(-alpha * x) + B
-        'linear'             A * x + B.
-    fitInfo : np.array()
-        np.array boolean vector with [A, B, C]
-        1 if this value has to be fitted
-        0 if this value is fixed during the fit.
-    param : np.array()
-        np.array vector with start values for [A, B, C]
-        A ~ 1e6*2.5e-8
-        B ~ -1.05.
-    lBounds : np.array()
-        Vector with lower bounds for the parameters.
-    uBounds : np.array()
-        Vector with upper bounds for the parameters.
-    savefig : boolean or str, optional
-        0 to not save the figure
-        file name with extension to save as "png" or "eps".
-        The default is 0.
+    taufit : list of float
+        Fitted tau values.
+    w0 : list of float
+        w0 values.
+    fig : plt.figure(), optional
+        Figure. If none, open new figure. The default is None.
+    ax : axis, optional
+        Axis. If None, open new figure. The default is None.
+    figsize : tuple, optional
+        Size of the figure. The default is None.
+    cmap : str, optional
+        Color map. The default is 'viridis'.
+    return_fig : boolean, optional
+        Return the figure and axis handle or not? Default is false.
 
     Returns
     -------
-    fitresult : object
-        Output of least_squares
-        fitresult.x = fit results.
-
+    fig, ax. : figure and axis
+        If False, nothing is returned.
     """
+```
+
+```python
+# Example
+taufit = np.asarray([0.7, 1.4, 1.6])  # diffusion times in ms
+w0     = np.asarray([0.318, 0.362, 0.439]) # beam waists in um
+plot_difflaw(taufit, w0, figsize=None, cmap='viridis', return_fig=False)
 ```
