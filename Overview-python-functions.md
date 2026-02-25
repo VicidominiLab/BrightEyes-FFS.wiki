@@ -2,6 +2,8 @@
 
 ## Correlation settings
 
+### Find correlations to calculate using keywords
+
 ```python
 from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
 ```
@@ -52,11 +54,48 @@ def get_corr_input(corrtype, det):
 list_of_g, list_of_g_out, averaging = get_corr_input('spot-variation fcs', '5x5')
 ```
 
-## For intensity time-traces
+### Visual scheme of the correlations that will be calculated
 
 ```python
-from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split
+from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
 ```
+
+```python
+from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
+```
+
+```python
+def plot_correlations_microimage(detector, list_of_g, list_of_g_out=None, averaging=None, figsize=(5,5), savefig=None):
+    """
+    Plot scheme of the detector with correlations indicated as colored pixels
+    or arrows.
+    Uses output from get_corr_input, e.g.
+    list_of_g, list_of_g_out, averaging = get_corr_input('pair-correlation fcs', 'airyscan')
+    plot_correlations_microimage('airyscan', list_of_g, list_of_g_out, averaging)
+
+    Parameters
+    ----------
+    detector : str
+        Detector, either '5x5', 'pda-23', 'airyscan'..
+    list_of_g : list
+        List of the correlations that are calculated.
+    list_of_g_out : list of str, optional
+        Names of the correlations. The default is None.
+    averaging : list, optional
+        List of which correlations are averaged. The default is None.
+    figsize : tuple, optional
+        Figure size. The default is (5,5).
+    savefig : str
+        Path to the figure to save. If None, don't save the figure. Default None.
+
+    Returns
+    -------
+    Plot.
+
+    """
+```
+
+## For intensity time-traces
 
 ```python
 def fcs_load_and_corr_split(fname,
