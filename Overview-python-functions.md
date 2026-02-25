@@ -33,7 +33,7 @@ def get_corr_input(corrtype, det):
         
     det : str
         Describe which detector is used. Either
-        'square 5x5'
+        'square 5x5' or '5x5'
         'pda-23'
         'airyscan 32'
         
