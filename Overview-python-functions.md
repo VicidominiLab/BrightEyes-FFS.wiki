@@ -147,10 +147,11 @@ def fcs_load_and_corr_split(fname,
         used to average cross correlations, e.g.
         averaging = ['14x12+15x3', '10x12+9x3', '12x14+3x15']
         averages the xcorr between ch14x12 and ch15x13 and saves them
-        in a field with name from "list_of_g_out". THe length of averaging list
+        in a field with name from "list_of_g_out". The length of averaging list
         and list_of_g_out must be the same
     list_of_g_out : list of strings, optional
-        used for GUI only. The default is None.
+        output names of the correlations. Default is None, taking the same names
+        as list_of_g
     algorithm : string
         Which algorithm to use for calculating G:
             "multipletau": calculate G in time domain
@@ -216,7 +217,7 @@ def atimes_file_2_corr(fname,
         used to average cross correlations, e.g.
         averaging = ['14x12+15x3', '10x12+9x3', '12x14+3x15']
         averages the xcorr between ch14x12 and ch15x13 and saves them
-        in a field with name from "list_of_g_out". THe length of averaging list
+        in a field with name from "list_of_g_out". The length of averaging list
         and list_of_g_out must be the same
     split : float, optional
         Chunks size (s) with which to split the data. The default is 10.
