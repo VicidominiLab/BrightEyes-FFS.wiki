@@ -61,10 +61,6 @@ from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
 ```
 
 ```python
-from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
-```
-
-```python
 def plot_correlations_microimage(detector, list_of_g, list_of_g_out=None, averaging=None, figsize=(5,5), savefig=None):
     """
     Plot scheme of the detector with correlations indicated as colored pixels
@@ -93,6 +89,13 @@ def plot_correlations_microimage(detector, list_of_g, list_of_g_out=None, averag
     Plot.
 
     """
+```
+
+```python
+# Example
+det = 'pda-23'
+list_of_g, list_of_g_out, averaging = get_corr_input('spot-variation fcs', det)
+plot_correlations_microimage(det, list_of_g, list_of_g_out, averaging, figsize=(5,5), savefig=None)
 ```
 
 ## For intensity time-traces
