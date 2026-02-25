@@ -345,7 +345,7 @@ G.average_chunks(idx) # average good chunks
 # Plotting correlations
 
 ```python
-from brighteyes_ffs.fcs.plots import plot_corrs_av
+from brighteyes_ffs.fcs.plots import plot_corrs_av, plot_corrs
 ```
 
 ```python
@@ -379,6 +379,35 @@ def plot_corrs_av(G, av='_averageX', fig=None, ax=None, figsize=None, cmap='tab2
     fig, ax. : figure and axis
         If False, nothing is returned.
 
+    """
+```
+
+```python
+def plot_corrs(G, idx=None, fig=None, ax=None, figsize=None, cmap='viridis', return_fig=False):
+    """
+    Plot correlations
+
+    Parameters
+    ----------
+    G : Correlations object
+        Correlations object from fcs2corr .
+    idx : list
+        List of good segments
+    fig : plt.figure(), optional
+        Figure. If none, open new figure. The default is None.
+    ax : axis, optional
+        Axis. If None, open new figure. The default is None.
+    figsize : tuple, optional
+        Size of the figure. The default is (4,2).
+    cmap : str, optional
+        Color map. The default is 'viridis'.
+    return_fig : boolean, optional
+        Return the figure and axis handle or not? Default is false.
+
+    Returns
+    -------
+    fig, ax. : figure and axis
+        If False, nothing is returned.
     """
 ```
 
