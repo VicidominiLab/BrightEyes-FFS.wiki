@@ -377,6 +377,14 @@ def plot_corrs_av(G, av='_averageX', fig=None, ax=None, figsize=None, cmap='tab2
     """
 ```
 
+```python
+# Example
+# Calculate G using
+# G, time_trace = correlate(file, ...)
+from brighteyes_ffs.fcs.plots import plot_corrs_av
+plot_corrs_av(G, av='_average') # plot average over all chunks
+```
+
 # Fitting correlations
 
 ```python
