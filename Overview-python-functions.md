@@ -47,6 +47,11 @@ def get_corr_input(corrtype, det):
     """
 ```
 
+```python
+# Example
+list_of_g, list_of_g_out, averaging = get_corr_input('spot-variation fcs', '5x5')
+```
+
 ## For intensity time-traces
 
 ```python
