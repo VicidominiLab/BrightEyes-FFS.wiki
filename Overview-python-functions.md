@@ -219,6 +219,25 @@ def atimes_file_2_corr(fname,
     """
 ```
 
+```python
+# Example
+from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
+from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate_file
+
+file = r'D:\PTU for Vicidomini\DNA_40bp_Alexa488.ptu'
+accuracy = 20 # the higher this number, the more points the correlation will have
+split = 1 # split the data in segments of this length (in seconds) and calculate the ACF for each segment separately
+return_time_trace = True # return the intensity time trace
+list_of_g, list_of_g_out, averaging = get_corr_input(corrtype='spot-variation fcs', det='pda-23')
+G, time_trace = correlate_file(file,
+                               list_of_g=list_of_g,
+                               accuracy=accuracy,
+                               split=split,
+                               time_trace=return_time_trace,
+                               list_of_g_out=list_of_g_out,
+                               averaging=averaging)
+```
+
 # Filtering correlation segments
 
 All correlations of a certain type (e.g. 'sum 5x5') of a single measurement are sorted from best chunk to worst chunk, based on how much the correlation of each chunk deviates from the average. The indices of the 'good' segments, defined as the best xx percent, are returned.
