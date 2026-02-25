@@ -103,6 +103,10 @@ plot_correlations_microimage(det, list_of_g, list_of_g_out, averaging, figsize=(
 ## For intensity time-traces
 
 ```python
+from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
+```
+
+```python
 def fcs_load_and_corr_split(fname,
     list_of_g=['central', 'sum3', 'sum5'],
     accuracy=16,
@@ -163,6 +167,19 @@ def fcs_load_and_corr_split(fname,
         if time_trace == True: full time trace binned: [Nx25] array.
 
     """
+```
+
+```python
+from brighteyes_ffs.fcs.fcs2corr import fcs_load_and_corr_split as correlate
+
+file = r'Y:\Data MMS server\FCS_Setup\NIsystem\2025\2025-04-30_beads\01_20nmbeads_488_LP57_y_100_x_100.bin'
+list_of_g = ['central', 'sum3', 'sum5']
+algorithm = 'multipletau' #'multipletau' for time-domain calculation, 'wiener-khinchin' for fft based calculation
+accuracy = 20 # the higher this number, the more points the correlation will have
+chunksize = 5 # split the data in segments of this length (in seconds) and calculate the ACF for each segment separately
+time_trace = True # return also the intensity time trace
+
+G, time_trace = correlate(file, list_of_g=list_of_g, algorithm=algorithm, accuracy=accuracy, split=chunksize, time_trace=time_trace)
 ```
 
 ## For photon time-tagging data
