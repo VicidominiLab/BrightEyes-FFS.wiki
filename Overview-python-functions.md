@@ -327,14 +327,19 @@ G.average_chunks(list_of_chunks)
         e.g. [1, 3, 4, 7].
 
     The following fields are added to G:
-        G.det10_F0_averageX
-        G.sum3_F0_averageX
-        G.sum5_F0_averageX
-        G.det10_F1_averageX
+        G.det10_averageX
+        G.sum3_averageX
+        G.sum5_averageX
         ...
         where the averages are calculated over the listed chunks only.
-
     """
+```
+
+```python
+# Example
+from brighteyes_ffs.fcs.filter_g import good_chunks_from_g_obj as good_chunks_idx
+idx = good_chunks_idx(G, filt='sum5', f_acc=0.66) # look at the sum5 and accept 66 percent
+G.average_chunks(idx) # average good chunks
 ```
 
 # Plotting correlations
