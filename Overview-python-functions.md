@@ -224,7 +224,7 @@ def atimes_file_2_corr(fname,
 from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
 from brighteyes_ffs.fcs.atimes2corrparallel import atimes_file_2_corr as correlate_file
 
-file = r'D:\PTU for Vicidomini\DNA_40bp_Alexa488.ptu'
+file = r'DNA_40bp_Alexa488.ptu'
 accuracy = 20 # the higher this number, the more points the correlation will have
 split = 1 # split the data in segments of this length (in seconds) and calculate the ACF for each segment separately
 return_time_trace = True # return the intensity time trace
