@@ -93,6 +93,8 @@ def plot_correlations_microimage(detector, list_of_g, list_of_g_out=None, averag
 
 ```python
 # Example
+from brighteyes_ffs.fcs.corr_input_from_kw import get_corr_input
+from brighteyes_ffs.fcs.plot_corrs_scheme import plot_correlations_microimage
 det = 'pda-23'
 list_of_g, list_of_g_out, averaging = get_corr_input('spot-variation fcs', det)
 plot_correlations_microimage(det, list_of_g, list_of_g_out, averaging, figsize=(5,5), savefig=None)
