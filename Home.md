@@ -132,7 +132,7 @@ Here, good_chunks_idx is a function that checks all sum5 ACFs and returns the in
 
 ### Fitting correlations
 
-The library *fcs_fit* contains several fit functions. It requires the following input parameters:
+The library *fcs_fit* contains several fit functions. It requires the following arguments:
 
 * *fitfun*: str describing the fit function: 'fitfun_2c' (for 1 or 2-component free diffusion), 'fitfun_an' (for 1-component anomalous diffusion), 'fitfun_dualfocus' (for free diffusion with two focii displaced from each other), 'fitfun_circfcs' (for free diffusion with a circularly scanning excitation beam), 'mem_fit_free_diffusion' (for free diffusion with a large number of components), 'fitfun_free_diffusion_2d' (for 1 or 2-component free diffusion in 2D), or 'fcs_analytical_2c_anomalous' (for 2-component anomalous diffusion). Instead of a string, *fitfun* can also be the function itself, so any function can be given as input. The function must take as input parameters the lag times, the fit parameters and the experimental ACF and return the residuals:
 * *fit_info*: 1D boolean array containing 0s and 1s for parameters that have to be kept fixed and fitted, respectively:
